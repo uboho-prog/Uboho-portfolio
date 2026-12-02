@@ -1,0 +1,208 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: auto;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply m-0 min-w-[320px] bg-midnight font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-medium tracking-[-0.045em];
+  }
+
+  h1 em,
+  h2 em {
+    @apply not-italic text-lavender;
+  }
+
+  p {
+    @apply leading-relaxed;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  button,
+  input,
+  textarea {
+    font: inherit;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  [tabindex]:focus-visible {
+    @apply outline-none ring-2 ring-fuchsia ring-offset-2 ring-offset-midnight;
+  }
+
+  ::selection {
+    @apply bg-lavender text-midnight;
+  }
+
+  [inert] {
+    pointer-events: none;
+  }
+}
+
+@layer components {
+  .noise {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+  }
+
+  .skip-link {
+    @apply fixed left-3 top-3 z-[100] -translate-y-[180%] rounded-full bg-lilac px-4 py-2 font-mono text-[11px] tracking-label text-midnight transition-transform duration-200;
+  }
+
+  .skip-link:focus {
+    @apply translate-y-0;
+  }
+
+  .eyebrow {
+    @apply flex items-center gap-3 font-mono text-[10px] uppercase tracking-label text-lavender;
+  }
+
+  .eyebrow-line {
+    @apply inline-block h-px w-7 bg-lavender/70;
+  }
+
+  .quiet-grid {
+    background-image:
+      linear-gradient(to right, rgba(42,38,64,0.55) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(42,38,64,0.55) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
+  .dot-field {
+    background-image: radial-gradient(rgba(181,106,245,0.5) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+
+  .hero-art {
+    /* The stage is the full orbital graphic and the primary size: the main
+       neon ring spans 704/900 of it, the remaining band holds the fine
+       outer strokes, so the portrait is derived from the ring, not vice versa. */
+    --stage: min(90vw, 60svh, 560px);
+    --ring: calc(var(--stage) * 0.7822);
+    --portrait: calc(var(--ring) * 0.53);
+  }
+
+  .hero-art-group {
+    flex: none;
+    width: var(--stage);
+    aspect-ratio: 1;
+  }
+
+  .hero-ring {
+    width: var(--stage);
+    aspect-ratio: 1;
+  }
+
+  .hero-portrait {
+    width: var(--portrait);
+  }
+
+  @media (min-width: 768px) {
+    .hero-art {
+      --stage: min(100%, 60svh, 720px);
+    }
+  }
+}
+
+@layer utilities {
+  .mask-fade-left {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0,0,0,0.35) 22%,
+      black 58%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0,0,0,0.35) 22%,
+      black 58%
+    );
+  }
+
+  .mask-fade-bottom {
+    -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  #page-home {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(34px, 9svh, 54px);
+  }
+
+  .hero-lede {
+    display: none;
+  }
+
+  .hero-actions {
+    margin-top: 1rem;
+  }
+
+  .hero-footer {
+    display: none;
+  }
+
+  .hero-art {
+    --stage: min(62vw, 76svh, 640px);
+    align-items: center;
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
