@@ -1,7 +1,7 @@
 export const PROFILE = {
   name: 'Uboho Akpanitiat',
   firstName: 'Uboho',
-  role: 'Software Development x AI Engineering x Cybersecurity',
+  role: 'AI Engineering x Cybersecurity x Software Development',
   email: 'Ubohoakpanitiat@gmail.com',
   location: 'Lagos, Nigeria',
   locationShort: 'Lagos, NG',

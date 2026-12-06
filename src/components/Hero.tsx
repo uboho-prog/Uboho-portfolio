@@ -105,15 +105,15 @@ function Hero({ onNavigate }: HeroProps) {
               data-hero-anim
               className="mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[10px] tracking-[0.08em] text-ink-muted opacity-0 sm:text-[11px]"
             >
-              <span>Software Development</span>
-              <span aria-hidden="true" className="text-lavender">
-                x
-              </span>
               <span>AI Engineering</span>
               <span aria-hidden="true" className="text-lavender">
                 x
               </span>
               <span>Cybersecurity</span>
+              <span aria-hidden="true" className="text-lavender">
+                x
+              </span>
+              <span>Software Development</span>
             </p>
 
             <p
@@ -121,8 +121,9 @@ function Hero({ onNavigate }: HeroProps) {
               className="hero-lede mt-5 max-w-[500px] text-[14px] leading-[1.8] text-ink-muted opacity-0 sm:mt-7 sm:text-[15px] sm:leading-[1.85]"
             >
               I work at the intersection of software development, artificial
-              intelligence and cybersecurity, exploring problems, understanding
-              systems and turning ideas into practical tools.
+              intelligence and cybersecurity, understanding systems, shaping
+              product ideas and organising the work required to turn problems
+              into practical solutions.
             </p>
 
             <div

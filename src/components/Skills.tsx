@@ -63,7 +63,7 @@ function Skills() {
               <em>and ship with</em>
             </>
           }
-          note="Languages, frameworks, AI models and deployment tools I have used in real projects."
+          note="Languages, frameworks, AI models, deployment tools and delivery practices I have used in real projects."
         />
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

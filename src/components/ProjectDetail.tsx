@@ -45,7 +45,19 @@ function ProjectDetail({
   const projectCode = `PRJ-${String(project.index).padStart(3, '0')}`
   const status = deriveProjectStatus(project)
   const domain = getHostname(project.link?.href)
-  const sections = project.sections ?? []
+  const caseStudy = project.caseStudy
+  const overviewParagraphs = caseStudy?.overview?.length
+    ? caseStudy.overview
+    : [project.description]
+  const caseStudySections = [
+    { title: 'Product thinking', paragraphs: caseStudy?.productThinking },
+    { title: 'Planning and delivery', paragraphs: caseStudy?.planning },
+    { title: 'Technical implementation', paragraphs: caseStudy?.implementation },
+    { title: 'Outcome and learnings', paragraphs: caseStudy?.outcome },
+  ].filter(
+    (section): section is { title: string; paragraphs: string[] } =>
+      Boolean(section.paragraphs?.length),
+  )
   const technologies = project.technologies ?? project.tags
   const hasLinks = Boolean(project.link?.href || project.repoUrl)
 
@@ -128,13 +140,20 @@ function ProjectDetail({
             <p className="font-mono text-[9px] uppercase tracking-label text-lavender/80">
               Project overview
             </p>
-            <p className="mt-4 max-w-[54ch] text-[16px] leading-[1.85] text-ink-muted">
-              {project.overview ?? project.description}
-            </p>
+            <div className="mt-4 space-y-4">
+              {overviewParagraphs.map((paragraph) => (
+                <p
+                  key={paragraph}
+                  className="max-w-[54ch] text-[16px] leading-[1.85] text-ink-muted"
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
           </div>
 
           <div className="space-y-8">
-            {sections.map((section) => (
+            {caseStudySections.map((section) => (
               <section key={section.title}>
                 <h2 className="text-[clamp(22px,2.6vw,30px)] leading-[1.15] tracking-[-0.04em] text-ink">
                   {section.title}

@@ -3,11 +3,13 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import {
+  FiCheckSquare,
   FiCode,
   FiCpu,
   FiPenTool,
   FiServer,
   FiShield,
+  FiTarget,
   FiUploadCloud,
 } from 'react-icons/fi'
 import type { IconType } from 'react-icons'
@@ -16,50 +18,59 @@ import PageShell from './PageShell'
 gsap.registerPlugin(ScrollTrigger)
 
 interface Service {
-  index: string
   title: string
   description: string
   Icon: IconType
+  /** Project detail page linked from the card glyph. */
+  exampleProjectId?: string
 }
 
 const SERVICES: Service[] = [
   {
-    index: 'S / 01',
+    title: 'Product Thinking and Scoping',
+    description:
+      'Turning a rough idea into a clear scope: who it is for, what they need and which features matter first, so the build starts with decisions instead of guesses.',
+    Icon: FiTarget,
+    exampleProjectId: 'st-john-mary-vianney',
+  },
+  {
+    title: 'Project Planning and Delivery',
+    description:
+      'Breaking work into tasks and milestones, tracking dependencies and coordinating contributors, so a project keeps moving from first brief to live product.',
+    Icon: FiCheckSquare,
+    exampleProjectId: 'st-john-mary-vianney',
+  },
+  {
     title: 'Frontend Development',
     description:
       'Responsive interfaces built with React, TypeScript and careful attention to motion, accessibility and detail.',
     Icon: FiCode,
   },
   {
-    index: 'S / 02',
     title: 'Backend and API Development',
     description:
       'Python and FastAPI services with clear routes, validation and data contracts that frontends can rely on.',
     Icon: FiServer,
   },
   {
-    index: 'S / 03',
     title: 'AI Integration',
     description:
       'Gemini powered features with structured responses, sensible prompts and guardrails around generated output.',
     Icon: FiCpu,
   },
   {
-    index: 'S / 04',
     title: 'UI/UX Design',
     description:
       'Flows, layouts and interface systems that make a product easy to understand and pleasant to use.',
     Icon: FiPenTool,
   },
   {
-    index: 'S / 05',
     title: 'Secure Development',
     description:
       'Authentication, input validation and safer API behaviour considered from the first build, not added at the end.',
     Icon: FiShield,
   },
   {
-    index: 'S / 06',
     title: 'Deployment and Maintenance',
     description:
       'Production builds on Vercel and Netlify, with checks, fixes and improvements after launch.',
@@ -132,20 +143,21 @@ function Services({ onNavigate }: ServicesProps) {
         </p>
 
         <p className="mt-5 max-w-[520px] text-sm leading-[1.8] text-ink-muted">
-          From the first interface to the deployed product, I work across the
-          parts that make software useful, secure and dependable.
+          From the first idea to the deployed product, I work across the parts
+          that make software useful, secure and dependable: product thinking,
+          planning, development and delivery.
         </p>
 
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map(({ index, title, description, Icon }) => (
+          {SERVICES.map(({ title, description, Icon, exampleProjectId }, i) => (
             <article
-              key={index}
+              key={title}
               data-service-card
               className="group relative flex min-h-[230px] flex-col rounded-2xl border border-line bg-surface/70 p-6 backdrop-blur-md transition-[transform,border-color,box-shadow] duration-500 ease-out-expo hover:-translate-y-1 hover:border-lavender/35 hover:shadow-[0_24px_60px_-30px_rgba(0,0,0,0.85),0_0_32px_rgba(181,106,245,0.1)] motion-reduce:transform-none"
             >
               <div className="flex items-center justify-between gap-4">
                 <span className="font-mono text-[9px] uppercase tracking-label text-lavender/80">
-                  {index}
+                  S / {String(i + 1).padStart(2, '0')}
                 </span>
                 <span
                   aria-hidden="true"
@@ -163,12 +175,26 @@ function Services({ onNavigate }: ServicesProps) {
                 {description}
               </p>
 
-              <span
-                aria-hidden="true"
-                className="mt-auto pt-6 text-sm text-subtle transition-[color,transform] duration-300 group-hover:translate-x-0.5 group-hover:text-lavender"
-              >
-                ↳
-              </span>
+              {exampleProjectId ? (
+                <a
+                  href={`#projects/${exampleProjectId}`}
+                  onClick={(event) => {
+                    event.preventDefault()
+                    onNavigate(`projects/${exampleProjectId}`)
+                  }}
+                  aria-label="See an example: St John Mary Vianney"
+                  className="mt-auto pt-6 text-sm text-subtle transition-[color,transform] duration-300 group-hover:translate-x-0.5 group-hover:text-lavender"
+                >
+                  ↳
+                </a>
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className="mt-auto pt-6 text-sm text-subtle transition-[color,transform] duration-300 group-hover:translate-x-0.5 group-hover:text-lavender"
+                >
+                  ↳
+                </span>
+              )}
             </article>
           ))}
         </div>
