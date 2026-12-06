@@ -233,7 +233,7 @@ function About() {
           </div>
 
           <div className="rounded-2xl border border-[rgba(181,106,245,0.28)] bg-[linear-gradient(135deg,rgba(181,106,245,0.18),rgba(23,21,37,0.96)_58%)] p-7 backdrop-blur-md sm:p-9">
-            <p className="font-mono text-[10px] font-bold uppercase tracking-label text-ink">
+            <p className="font-mono text-[10px] font-bold uppercase tracking-label text-lavender">
               about
             </p>
             <div className="mt-6 space-y-5">

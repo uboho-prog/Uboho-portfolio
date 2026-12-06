@@ -8,6 +8,7 @@ import {
   SiGooglegemini,
   SiHtml5,
   SiJavascript,
+  SiJira,
   SiLinux,
   SiNetlify,
   SiPython,
@@ -17,16 +18,21 @@ import {
   SiVite,
 } from 'react-icons/si'
 import {
+  FiBarChart2,
   FiCheckSquare,
+  FiClipboard,
   FiCode,
   FiCreditCard,
+  FiFlag,
   FiKey,
   FiLayers,
   FiLock,
   FiPenTool,
   FiServer,
   FiShield,
+  FiTarget,
   FiTerminal,
+  FiUsers,
 } from 'react-icons/fi'
 
 const SKILL_ICONS: Record<string, IconType> = {
@@ -55,6 +61,14 @@ const SKILL_ICONS: Record<string, IconType> = {
   Vercel: SiVercel,
   Netlify: SiNetlify,
   Paystack: FiCreditCard,
+  'Product thinking': FiTarget,
+  'Feature definition': FiLayers,
+  Prioritisation: FiBarChart2,
+  'Project planning': FiClipboard,
+  'Task breakdown': FiCheckSquare,
+  'Milestone tracking': FiFlag,
+  'Stakeholder communication': FiUsers,
+  Jira: SiJira,
 }
 
 const BRAND_COLORS: Record<string, string> = {
@@ -83,6 +97,14 @@ const BRAND_COLORS: Record<string, string> = {
   Vercel: '#F4F1FA',
   Netlify: '#00C7B7',
   Paystack: '#00C3F7',
+  'Product thinking': '#DCCBFF',
+  'Feature definition': '#DCCBFF',
+  Prioritisation: '#DCCBFF',
+  'Project planning': '#DCCBFF',
+  'Task breakdown': '#DCCBFF',
+  'Milestone tracking': '#DCCBFF',
+  'Stakeholder communication': '#DCCBFF',
+  Jira: '#2684FF',
 }
 
 interface SkillIconProps {
