@@ -9,9 +9,21 @@ export interface ProjectLink {
   label: string
 }
 
-export interface ProjectSection {
-  title: string
-  paragraphs: string[]
+/**
+ * Structured case-study copy for the project detail page. Every field is
+ * optional and a section is only rendered when it has content.
+ */
+export interface CaseStudy {
+  /** What the project is, the problem it addresses and who it serves. */
+  overview?: string[]
+  /** Problem identification, intended users, requirements and feature decisions. */
+  productThinking?: string[]
+  /** Scope, task breakdown, dependencies and delivery, only where evidenced. */
+  planning?: string[]
+  /** Technologies, architecture, integrations and actual contributions. */
+  implementation?: string[]
+  /** What was delivered, what worked and what was learned, only where evidenced. */
+  outcome?: string[]
 }
 
 export interface Project {
@@ -44,10 +56,8 @@ export interface Project {
   visual: ProjectVisualType
   link?: ProjectLink
   note?: string
-  /** Optional lead paragraph for the project detail page. */
-  overview?: string
-  /** Optional titled sections for the project detail page. */
-  sections?: ProjectSection[]
+  /** Optional structured case study for the project detail page. */
+  caseStudy?: CaseStudy
   /** Optional technologies and tools shown on the project detail page. */
   technologies?: string[]
   /** Optional label for the detail page live link. */
@@ -90,28 +100,27 @@ export const PROJECTS: Project[] = [
       href: 'https://stjohnmaryvianney.vercel.app/',
       label: 'Visit St John Mary Vianney live site',
     },
-    overview:
-      'An independent Roman Catholic lay apostolate supporting retired, frail priests with comfortable housing, qualified nursing care, a prayerful community, and family companionship. Built the donation flow with an integrated Paystack plugin, server-side payment verification, and MD5 idempotency keys so a donation never gets charged twice, plus an event booking system for registrations.',
-    sections: [
-      {
-        title: "Supporting the organisation's work online",
-        paragraphs: [
-          'St. John Mary Vianney Group is an independent Roman Catholic lay apostolate supporting retired and frail priests. Its work includes housing, nursing care, prayerful community, and companionship. The website gives visitors a way to learn about that mission and take part through donations and event registrations.',
-        ],
-      },
-      {
-        title: 'Donation handling',
-        paragraphs: [
-          'The donation flow integrates Paystack with a Node.js and Express backend. Payment verification happens on the server, allowing the application to check the transaction with the payment provider before treating it as confirmed. The integration also uses idempotency keys to identify repeated donation requests. This addresses a practical payment-flow concern: a retry should be recognisable as the same operation instead of being processed as an unrelated donation. Verification and duplicate handling are distinct parts of that flow.',
-        ],
-      },
-      {
-        title: 'Event registration and delivery',
-        paragraphs: [
-          'An event booking system supports registrations alongside donations. Together, these features give the organisation two concrete ways for visitors to participate, covering financial support and attendance. The site is deployed on Vercel and can be explored through the live link below.',
-        ],
-      },
-    ],
+    caseStudy: {
+      overview: [
+        'St John Mary Vianney Group is an independent Roman Catholic lay apostolate supporting retired and frail priests. Its work includes housing, nursing care, a prayerful community and family companionship.',
+        'The website brings that mission, its care programmes, its events and its ways to contribute together online, so visitors can learn about the work and take part.',
+      ],
+      productThinking: [
+        'Visitors need a clear way to learn about the mission and a direct way to take part. The site supports two concrete routes for that: donations, which cover financial support, and event registrations, which cover attendance.',
+        'Two requirements follow from the build: a donation flow and an event booking system.',
+        'Two feature decisions shape the donation flow. Payment verification happens on the server, so a donation is only treated as confirmed after the transaction is checked with the payment provider. Idempotency keys make a retried request recognisable as the same operation, so a donation never gets charged twice.',
+      ],
+      planning: [
+        'The work was delivered as two distinct workflows, donation and event registration, and the site is deployed on Vercel.',
+      ],
+      implementation: [
+        'The donation flow integrates Paystack with a Node.js and Express backend. Payment verification happens on the server, allowing the application to check the transaction with the payment provider before treating it as confirmed. The integration also uses idempotency keys to identify repeated donation requests. This addresses a practical payment-flow concern: a retry should be recognisable as the same operation instead of being processed as an unrelated donation. Verification and duplicate handling are distinct parts of that flow.',
+        'An event booking system supports registrations alongside donations. Together, the two features give the organisation two concrete ways for visitors to participate.',
+      ],
+      outcome: [
+        'The site is live on Vercel, with donation and event registration workflows in place.',
+      ],
+    },
     technologies: [
       'Node.js',
       'Express',
@@ -145,28 +154,23 @@ export const PROJECTS: Project[] = [
       href: 'https://stepfi.vercel.app/',
       label: 'Visit the StepFi live site',
     },
-    overview:
-      'An open-source buy-now-pay-later protocol on Stellar and Soroban for learners, interns and early-career developers. I worked on the frontend and UI/UX, integrating the existing Soroban smart contracts with the interface.',
-    sections: [
-      {
-        title: 'A buy-now-pay-later protocol on Stellar',
-        paragraphs: [
-          'StepFi is an open-source buy-now-pay-later protocol built on Stellar and Soroban for learners, interns and early-career developers.',
-        ],
-      },
-      {
-        title: 'Frontend and contract integration',
-        paragraphs: [
-          'I worked on the frontend and UI/UX, integrating the existing Soroban smart contracts with the interface.',
-        ],
-      },
-      {
-        title: 'Delivery',
-        paragraphs: [
-          'The project is live and can be explored through the link below.',
-        ],
-      },
-    ],
+    caseStudy: {
+      overview: [
+        'StepFi is an open-source buy-now-pay-later protocol built on Stellar and Soroban for learners, interns and early-career developers.',
+        'The project is a live website and the interface can be explored through the link below.',
+      ],
+      productThinking: [
+        'The intended users are learners, interns and early-career developers, the audience named by the protocol.',
+        'The product model is buy now, pay later, so the value is in spreading the cost of a purchase over time instead of paying it in one go.',
+      ],
+      implementation: [
+        'I worked on the frontend and UI/UX, integrating the existing Soroban smart contracts with the interface.',
+        'The contracts already existed in the protocol. My contribution was the frontend and the interface work that connects them to a person using the product.',
+      ],
+      outcome: [
+        'The project is live and can be explored through the link below.',
+      ],
+    },
     technologies: ['Stellar', 'Soroban', 'Frontend', 'UI/UX'],
   },
   {
@@ -192,28 +196,21 @@ export const PROJECTS: Project[] = [
       href: 'https://www.purpleberry-ng.store/',
       label: 'Visit the PurpleBerry live store',
     },
-    overview:
-      'A deployed e-commerce experience for PurpleBerry, with frontend development and UI/UX work focused on a clear, customer-facing shopping flow.',
-    sections: [
-      {
-        title: 'An e-commerce storefront',
-        paragraphs: [
-          'PurpleBerry is a deployed e-commerce storefront with a customer-facing shopping flow.',
-        ],
-      },
-      {
-        title: 'Frontend and UI/UX',
-        paragraphs: [
-          'Frontend development and UI/UX work focused on a clear, customer-facing shopping flow.',
-        ],
-      },
-      {
-        title: 'Delivery',
-        paragraphs: [
-          'The store is deployed and can be explored through the live link below.',
-        ],
-      },
-    ],
+    caseStudy: {
+      overview: [
+        'PurpleBerry is a deployed e-commerce storefront for fragrance products, presenting items such as The Signature, Amber Glow and Cherry Temptation in a product grid.',
+        'The site gives customers a place to browse products and move through a shopping flow online.',
+      ],
+      productThinking: [
+        'The intended users are customers shopping online, and the interface work focused on a clear, customer-facing shopping flow.',
+      ],
+      implementation: [
+        'Frontend development and UI/UX work shaped the storefront and the customer-facing shopping flow.',
+      ],
+      outcome: [
+        'The store is deployed and can be explored through the live link below.',
+      ],
+    },
     technologies: ['Web development', 'E-commerce', 'Deployed'],
   },
   {
@@ -238,28 +235,22 @@ export const PROJECTS: Project[] = [
       href: 'https://math-mentor.netlify.app/',
       label: 'Visit the Math Mentor live site',
     },
-    overview:
-      'An AI-powered mathematics problem solver and tutor designed to help learners work through mathematical questions and understand the reasoning. Frontend contribution.',
-    sections: [
-      {
-        title: 'An AI maths tutor',
-        paragraphs: [
-          'Math Mentor is an AI-powered mathematics problem solver and tutor designed to help learners work through mathematical questions and understand the reasoning.',
-        ],
-      },
-      {
-        title: 'Frontend contribution',
-        paragraphs: [
-          'I contributed to the frontend of the project.',
-        ],
-      },
-      {
-        title: 'Delivery',
-        paragraphs: [
-          'The project is live and can be explored through the link below.',
-        ],
-      },
-    ],
+    caseStudy: {
+      overview: [
+        'Math Mentor is an AI-powered mathematics problem solver and tutor designed to help learners work through mathematical questions and understand the reasoning.',
+        'The site presents learning as a challenge and invites visitors to start solving.',
+      ],
+      productThinking: [
+        'The intended users are learners working through mathematical questions.',
+        'The product is built around understanding the reasoning rather than only returning an answer.',
+      ],
+      implementation: [
+        'I contributed to the frontend of the project.',
+      ],
+      outcome: [
+        'The project is live and can be explored through the link below.',
+      ],
+    },
     technologies: ['AI', 'EdTech', 'Deployed'],
   },
   {
@@ -290,28 +281,23 @@ export const PROJECTS: Project[] = [
     imageWidth: 1505,
     imageHeight: 981,
     note: "LeafGuard's AI assessment is preliminary and is not a substitute for professional agricultural diagnosis.",
-    overview:
-      'An AI crop disease recognition project in development. LeafGuard validates uploaded images, identifies crop types, analyses symptoms, suggests possible diseases, assesses plant health, reports confidence and offers recommendations.',
-    sections: [
-      {
-        title: 'Crop disease recognition in development',
-        paragraphs: [
-          'LeafGuard is an AI crop disease recognition project in development. It validates uploaded images, identifies crop types, analyses symptoms, suggests possible diseases, assesses plant health, reports confidence and offers recommendations.',
-        ],
-      },
-      {
-        title: 'Application stack',
-        paragraphs: [
-          'The project uses Python, FastAPI, the Gemini API, Pydantic, Pillow, Jinja2, JavaScript and Pytest.',
-        ],
-      },
-      {
-        title: 'Current status',
-        paragraphs: [
-          "LeafGuard's AI assessment is preliminary and is not a substitute for professional agricultural diagnosis.",
-        ],
-      },
-    ],
+    caseStudy: {
+      overview: [
+        'LeafGuard is an AI crop disease recognition project in development. It validates uploaded images, identifies crop types, analyses symptoms, suggests possible diseases, assesses plant health, reports confidence and offers recommendations.',
+        'The project is still in development, so the application is not presented as a finished or publicly deployed product.',
+      ],
+      productThinking: [
+        'The problem is crop disease recognition from an uploaded photograph: the application takes the image, identifies the crop type, analyses the symptoms and suggests possible diseases.',
+        'The build includes checks on uploaded images before analysis, and every assessment reports a confidence level alongside its recommendations.',
+      ],
+      implementation: [
+        'The application uses Python, FastAPI, the Gemini API, Pydantic, Pillow, Jinja2, JavaScript and Pytest.',
+        'The analysis flow runs through the Python service and the Gemini API, with Pydantic for structured data and Pillow for image handling. The interface uses Jinja2 templates and JavaScript, including the upload validation.',
+      ],
+      outcome: [
+        'LeafGuard is in development. Its AI assessment is preliminary and is not a substitute for professional agricultural diagnosis.',
+      ],
+    },
     technologies: [
       'Python',
       'FastAPI',

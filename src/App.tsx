@@ -18,7 +18,7 @@ import { useHoverFloat } from './hooks/useHoverFloat'
 const VALID_PAGES = new Set(NAV_ITEMS.map((item) => item.id))
 
 const PAGE_TITLES: Record<string, string> = {
-  home: 'Uboho Akpanitiat | Software Developer, AI Engineering and Cybersecurity',
+  home: 'Uboho Akpanitiat | AI Engineering, Cybersecurity and Software Development',
   about: 'About | Uboho Akpanitiat',
   projects: 'Projects | Uboho Akpanitiat',
   'open-source': 'Open Source | Uboho Akpanitiat',

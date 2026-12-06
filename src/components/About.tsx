@@ -11,11 +11,13 @@ import WorldMap from './WorldMap'
 gsap.registerPlugin(ScrollTrigger)
 
 const ABOUT_PARAGRAPHS = [
-  'I am an AI-native software developer focused on building intelligent, dependable products, and on making sure the people who use them can trust what they are built on. I work where practical products, thoughtful interfaces and secure systems meet, and I care about software that solves a real problem without hiding how it works.',
-  'I enjoy taking an idea from an early problem to a working application: shaping the frontend, connecting APIs and paying attention to the small details that make software feel intuitive and reliable. Most of my work moves across frontend development, API integration and the systems behind the interface, and I care about clear structure, careful validation and software that behaves predictably under real use.',
-  'On the intelligent side, I am exploring how AI can make products genuinely more useful, from structured model responses to features that guide people step by step, while keeping the behaviour transparent and easy to reason about. For me, the value is not in the model alone, but in how carefully it is wired into a product people can depend on.',
+  'I am an AI-native software developer with an interest in building useful products, understanding the problems they solve and creating systems people can depend on. I work at the intersection of software development, product thinking, AI and cybersecurity.',
+  'I enjoy taking an idea from an early problem to a working application. This means thinking about who the product is for, understanding what they need, deciding which features matter most and translating those decisions into practical solutions.',
+  'I also approach development with an emphasis on planning and execution. I break work into manageable tasks, establish milestones, consider technical dependencies and organise the steps needed to move a project forward. When working with other contributors, I value clear communication, shared understanding and steady progress.',
+  'My hands-on experience spans frontend development, API integration, backend workflows and AI-powered applications. This technical foundation helps me understand not only what a product should do, but also what it takes to build and deliver it reliably.',
+  'On the intelligent side, I am exploring how AI can make products genuinely more useful, from structured model responses to features that guide people step by step. For me, the value is not in the model alone, but in how carefully it is wired into a product people can depend on.',
   'On the security side, I am building my understanding of authentication, data privacy and safer system behaviour, because what people trust a product with deserves to stay protected. I treat security as part of how software is designed from the start, not something added at the end.',
-  'I learn by building, testing, investigating problems and contributing improvements to projects beyond my own. I want to understand why something works, not only get it to work, and I approach every project as a chance to get better at both the craft and the thinking behind it.',
+  'I learn by building, testing, investigating problems and contributing to projects beyond my own. I am interested in creating products that solve meaningful problems and delivering them with thoughtful execution.',
 ]
 
 const OPEN_TO = ['Freelance', 'Internship', 'Full-time']
@@ -231,7 +233,7 @@ function About() {
           </div>
 
           <div className="rounded-2xl border border-[rgba(181,106,245,0.28)] bg-[linear-gradient(135deg,rgba(181,106,245,0.18),rgba(23,21,37,0.96)_58%)] p-7 backdrop-blur-md sm:p-9">
-            <p className="font-mono text-[9px] font-bold uppercase tracking-label text-lavender/80">
+            <p className="font-mono text-[10px] font-bold uppercase tracking-label text-ink">
               about
             </p>
             <div className="mt-6 space-y-5">
