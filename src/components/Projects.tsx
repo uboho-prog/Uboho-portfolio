@@ -80,7 +80,7 @@ function Projects({ onNavigate }: { onNavigate: (id: string) => void }) {
               <em>real use</em>
             </>
           }
-          note="A focused archive of deployed products and in-progress experiments across software engineering, AI and secure systems."
+          note="A focused archive of deployed products and in-progress experiments across AI-native software engineering, cybersecurity and product management."
         />
 
         <div

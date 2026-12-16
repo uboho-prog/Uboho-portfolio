@@ -105,25 +105,30 @@ function Hero({ onNavigate }: HeroProps) {
               data-hero-anim
               className="mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[10px] tracking-[0.08em] text-ink-muted opacity-0 sm:text-[11px]"
             >
-              <span>AI Engineering</span>
-              <span aria-hidden="true" className="text-lavender">
-                x
+              <span className="inline-flex items-center gap-2.5 whitespace-nowrap">
+                AI-Native Software Engineering{' '}
+                <span aria-hidden="true" className="text-lavender">
+                  x
+                </span>
+              </span>{' '}
+              <span className="inline-flex items-center gap-2.5 whitespace-nowrap">
+                Cybersecurity{' '}
+                <span aria-hidden="true" className="text-lavender">
+                  x
+                </span>
+              </span>{' '}
+              <span className="inline-flex items-center gap-2.5 whitespace-nowrap">
+                Product Management
               </span>
-              <span>Cybersecurity</span>
-              <span aria-hidden="true" className="text-lavender">
-                x
-              </span>
-              <span>Software Development</span>
             </p>
 
             <p
               data-hero-anim
               className="hero-lede mt-5 max-w-[500px] text-[14px] leading-[1.8] text-ink-muted opacity-0 sm:mt-7 sm:text-[15px] sm:leading-[1.85]"
             >
-              I work at the intersection of software development, artificial
-              intelligence and cybersecurity, understanding systems, shaping
-              product ideas and organising the work required to turn problems
-              into practical solutions.
+              I combine technical development, AI integration,
+              security-conscious thinking and product decision-making to turn
+              meaningful problems into practical, dependable digital solutions.
             </p>
 
             <div

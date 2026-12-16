@@ -61,8 +61,8 @@ function Contact() {
           <div>
             <p className="max-w-[440px] text-[15px] leading-[1.85] text-ink-muted">
               I&apos;m interested in thoughtful teams, meaningful engineering
-              challenges and conversations at the intersection of software, AI
-              and security.
+              challenges and conversations at the intersection of AI-native
+              software engineering, cybersecurity and product management.
             </p>
 
             <div className="mt-8">

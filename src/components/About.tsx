@@ -11,13 +11,13 @@ import WorldMap from './WorldMap'
 gsap.registerPlugin(ScrollTrigger)
 
 const ABOUT_PARAGRAPHS = [
-  'I am an AI-native software developer with an interest in building useful products, understanding the problems they solve and creating systems people can depend on. I work at the intersection of software development, product thinking, AI and cybersecurity.',
-  'I enjoy taking an idea from an early problem to a working application. This means thinking about who the product is for, understanding what they need, deciding which features matter most and translating those decisions into practical solutions.',
-  'I also approach development with an emphasis on planning and execution. I break work into manageable tasks, establish milestones, consider technical dependencies and organise the steps needed to move a project forward. When working with other contributors, I value clear communication, shared understanding and steady progress.',
-  'My hands-on experience spans frontend development, API integration, backend workflows and AI-powered applications. This technical foundation helps me understand not only what a product should do, but also what it takes to build and deliver it reliably.',
-  'On the intelligent side, I am exploring how AI can make products genuinely more useful, from structured model responses to features that guide people step by step. For me, the value is not in the model alone, but in how carefully it is wired into a product people can depend on.',
-  'On the security side, I am building my understanding of authentication, data privacy and safer system behaviour, because what people trust a product with deserves to stay protected. I treat security as part of how software is designed from the start, not something added at the end.',
-  'I learn by building, testing, investigating problems and contributing to projects beyond my own. I am interested in creating products that solve meaningful problems and delivering them with thoughtful execution.',
+  'I work across product management, AI-native software engineering and cybersecurity, bringing together the ability to understand problems, shape product solutions and build the technology needed to deliver them.',
+  'My approach to product management begins with understanding the problem, identifying who the product serves, defining requirements and deciding which features matter most. I think carefully about product scope, prioritisation and trade-offs, translating ideas into practical solutions that address real needs. Projects such as PaySplit have given me the opportunity to apply these principles through product requirements, MVP planning, feature prioritisation and success metrics.',
+  'I also approach project delivery with an emphasis on planning and execution. I break work into manageable tasks, establish milestones, consider technical dependencies and organise the steps needed to move a project forward. When working with other contributors, I value clear communication, shared understanding and steady progress.',
+  'My hands-on experience spans frontend development, API integration, backend workflows and AI-powered applications. This technical foundation helps me understand not only what a product should do, but also the technical considerations involved in building and delivering it reliably.',
+  'On the intelligent side, I explore how AI can make products genuinely more useful, from structured model responses to features that guide people through tasks and decisions. For me, the value is not in the model alone, but in how thoughtfully it is integrated into a product people can depend on.',
+  'On the security side, I am developing my understanding of authentication, data privacy and safer system behaviour. I believe security should be considered from the beginning of product development, rather than treated as an afterthought.',
+  'I learn by building, testing, investigating problems and contributing to projects beyond my own. My goal is to create meaningful digital products by combining thoughtful product decisions, capable engineering and responsible execution.',
 ]
 
 const OPEN_TO = ['Freelance', 'Internship', 'Full-time']
@@ -170,7 +170,15 @@ function About() {
                   {PROFILE.name}
                 </h3>
                 <p className="mt-2 font-mono text-[8px] font-bold uppercase tracking-label text-lavender/80">
-                  Software Development x AI x Security
+                  <span className="whitespace-nowrap">
+                    AI-Native Software Engineering
+                    <span aria-hidden="true"> x</span>
+                  </span>{' '}
+                  <span className="whitespace-nowrap">
+                    Cybersecurity
+                    <span aria-hidden="true"> x</span>
+                  </span>{' '}
+                  <span className="whitespace-nowrap">Product Management</span>
                 </p>
               </div>
 
@@ -233,7 +241,7 @@ function About() {
           </div>
 
           <div className="rounded-2xl border border-[rgba(181,106,245,0.28)] bg-[linear-gradient(135deg,rgba(181,106,245,0.18),rgba(23,21,37,0.96)_58%)] p-7 backdrop-blur-md sm:p-9">
-            <p className="font-mono text-[10px] font-bold uppercase tracking-label text-lavender">
+            <p className="font-mono text-[12px] font-bold uppercase tracking-label text-lavender">
               about
             </p>
             <div className="mt-6 space-y-5">

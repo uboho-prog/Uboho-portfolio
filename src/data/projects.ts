@@ -1,8 +1,14 @@
 export type ProjectCategory = 'engineering' | 'ai' | 'in-development'
 
-export type ProjectVisualType = 'terminal' | 'radar' | 'branches' | 'mail' | 'leaf'
+export type ProjectVisualType =
+  | 'terminal'
+  | 'radar'
+  | 'branches'
+  | 'mail'
+  | 'leaf'
+  | 'paysplit'
 
-export type ProjectStatus = 'deployed' | 'in-progress' | 'archived'
+export type ProjectStatus = 'deployed' | 'in-progress' | 'archived' | 'proposed'
 
 export interface ProjectLink {
   href: string
@@ -39,6 +45,12 @@ export interface Project {
    * derived from `status` when omitted.
    */
   statusType?: ProjectStatus
+  /** Optional window title shown in the project frame title bar. */
+  windowTitle?: string
+  /** Optional route-specific document title for the detail page. */
+  metaTitle?: string
+  /** Optional route-specific meta description for the detail page. */
+  metaDescription?: string
   /** Optional release date shown in the card footer, e.g. "2026-07". */
   date?: string
   /** Optional public repository URL. The repo button is hidden when absent. */
@@ -133,8 +145,29 @@ export const PROJECTS: Project[] = [
     exploreLabel: 'Visit St. John Mary Vianney Group',
   },
   {
-    id: 'stepfi',
+    id: 'paysplit',
     index: '02',
+    categoryLabel: 'FINTECH / PERSONAL FINANCE',
+    title: 'PaySplit',
+    description:
+      'Structuring a fintech product around automated income allocation, MVP prioritisation, user control and reliable financial workflows.',
+    role: 'Product Manager',
+    status: 'PROPOSED PRODUCT',
+    statusType: 'proposed',
+    categories: [],
+    tags: ['Product Management', 'Fintech', 'Case study'],
+    visual: 'paysplit',
+    windowTitle: 'PaySplit | product case study',
+    metaTitle: 'PaySplit | Product Management Case Study | Uboho Akpanitiat',
+    metaDescription:
+      'PaySplit is a proposed fintech product and product management case study by Uboho Akpanitiat, covering requirements, MVP scope, prioritisation, allocation rules, success metrics and risks.',
+    imageWidth: 1910,
+    imageHeight: 837,
+    repoUrl: 'https://github.com/Uboho-prog/PaySplit-Product-Management-Project',
+  },
+  {
+    id: 'stepfi',
+    index: '03',
     categoryLabel: 'FINTECH + STELLAR',
     title: 'StepFi',
     description:
@@ -175,7 +208,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'purpleberry',
-    index: '03',
+    index: '04',
     categoryLabel: 'COMMERCE / RETAIL',
     title: 'PurpleBerry',
     description:
@@ -215,7 +248,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'math-mentor',
-    index: '04',
+    index: '05',
     categoryLabel: 'AI + EDUCATION',
     title: 'Math Mentor',
     description:
@@ -255,7 +288,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'leafguard',
-    index: '05',
+    index: '06',
     categoryLabel: 'COMPUTER VISION / AI',
     title: 'LeafGuard',
     description:

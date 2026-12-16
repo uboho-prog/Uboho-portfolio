@@ -23,15 +23,18 @@ interface Service {
   Icon: IconType
   /** Project detail page linked from the card glyph. */
   exampleProjectId?: string
+  /** Accessible label for the card glyph link. */
+  exampleAriaLabel?: string
 }
 
 const SERVICES: Service[] = [
   {
     title: 'Product Thinking and Scoping',
     description:
-      'Turning a rough idea into a clear scope: who it is for, what they need and which features matter first, so the build starts with decisions instead of guesses.',
+      'Turning a rough idea into a clear scope: defining requirements, deciding what belongs in the MVP and how success is measured. Applied to PaySplit, a fintech income allocation product.',
     Icon: FiTarget,
-    exampleProjectId: 'st-john-mary-vianney',
+    exampleProjectId: 'paysplit',
+    exampleAriaLabel: 'See an example: PaySplit case study',
   },
   {
     title: 'Project Planning and Delivery',
@@ -149,7 +152,8 @@ function Services({ onNavigate }: ServicesProps) {
         </p>
 
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map(({ title, description, Icon, exampleProjectId }, i) => (
+          {SERVICES.map(
+            ({ title, description, Icon, exampleProjectId, exampleAriaLabel }, i) => (
             <article
               key={title}
               data-service-card
@@ -182,7 +186,9 @@ function Services({ onNavigate }: ServicesProps) {
                     event.preventDefault()
                     onNavigate(`projects/${exampleProjectId}`)
                   }}
-                  aria-label="See an example: St John Mary Vianney"
+                  aria-label={
+                    exampleAriaLabel ?? 'See an example: St John Mary Vianney'
+                  }
                   className="mt-auto pt-6 text-sm text-subtle transition-[color,transform] duration-300 group-hover:translate-x-0.5 group-hover:text-lavender"
                 >
                   ↳
@@ -196,7 +202,8 @@ function Services({ onNavigate }: ServicesProps) {
                 </span>
               )}
             </article>
-          ))}
+            ),
+          )}
         </div>
 
         <div className="mt-10 flex flex-col gap-6 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
