@@ -8,6 +8,7 @@ import Hero from './components/Hero'
 import NavDock from './components/NavDock'
 import OpenSource from './components/OpenSource'
 import PageTransition from './components/PageTransition'
+import PaySplitCaseStudy from './components/PaySplitCaseStudy'
 import ProjectDetail from './components/ProjectDetail'
 import Projects from './components/Projects'
 import Services from './components/Services'
@@ -17,8 +18,11 @@ import { useHoverFloat } from './hooks/useHoverFloat'
 
 const VALID_PAGES = new Set(NAV_ITEMS.map((item) => item.id))
 
+const DEFAULT_META_DESCRIPTION =
+  'Uboho Akpanitiat works across AI-native software engineering, cybersecurity and product management. Building intelligent systems and securing what matters.'
+
 const PAGE_TITLES: Record<string, string> = {
-  home: 'Uboho Akpanitiat | AI Engineering, Cybersecurity and Software Development',
+  home: 'Uboho Akpanitiat | AI-Native Software Engineering, Cybersecurity and Product Management',
   about: 'About | Uboho Akpanitiat',
   projects: 'Projects | Uboho Akpanitiat',
   'open-source': 'Open Source | Uboho Akpanitiat',
@@ -76,8 +80,15 @@ function App() {
       : null
 
     document.title = project
-      ? `${project.title} | Projects | Uboho Akpanitiat`
+      ? (project.metaTitle ?? `${project.title} | Projects | Uboho Akpanitiat`)
       : (PAGE_TITLES[route.page] ?? PAGE_TITLES.home)
+
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute(
+        'content',
+        project?.metaDescription ?? DEFAULT_META_DESCRIPTION,
+      )
   }, [route])
 
   /* Deep links must not let the browser jump to the page anchor on load. */
@@ -186,11 +197,25 @@ function App() {
       const project = PROJECTS[index]
 
       if (project) {
+        const previous = index > 0 ? PROJECTS[index - 1] : undefined
+        const next = index < PROJECTS.length - 1 ? PROJECTS[index + 1] : undefined
+
+        if (project.id === 'paysplit') {
+          return (
+            <PaySplitCaseStudy
+              project={project}
+              previous={previous}
+              next={next}
+              onNavigate={navigate}
+            />
+          )
+        }
+
         return (
           <ProjectDetail
             project={project}
-            previous={index > 0 ? PROJECTS[index - 1] : undefined}
-            next={index < PROJECTS.length - 1 ? PROJECTS[index + 1] : undefined}
+            previous={previous}
+            next={next}
             onNavigate={navigate}
           />
         )

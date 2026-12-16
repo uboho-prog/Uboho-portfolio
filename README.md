@@ -1,6 +1,6 @@
 # Uboho Portfolio
 
-A dark, single-view React portfolio for software development, AI engineering and cybersecurity work. The home view is a cinematic hero; every other page is reached through the bottom-centre navigation dock, with GSAP handling the menu and page transitions. Styling is Tailwind CSS.
+A dark, single-view React portfolio for AI-native software engineering, cybersecurity and product management work. The home view is a cinematic hero; every other page is reached through the bottom-centre navigation dock, with GSAP handling the menu and page transitions. Styling is Tailwind CSS.
 
 ## Run locally
 

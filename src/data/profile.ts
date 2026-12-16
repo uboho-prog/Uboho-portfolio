@@ -1,7 +1,7 @@
 export const PROFILE = {
   name: 'Uboho Akpanitiat',
   firstName: 'Uboho',
-  role: 'AI Engineering x Cybersecurity x Software Development',
+  role: 'AI-Native Software Engineering x Cybersecurity x Product Management',
   email: 'Ubohoakpanitiat@gmail.com',
   location: 'Lagos, Nigeria',
   locationShort: 'Lagos, NG',
@@ -12,3 +12,6 @@ export const PROFILE = {
   portraitWidth: 760,
   portraitHeight: 1013,
 } as const
+
+export const PROJECT_PORTFOLIO_NOTE =
+  'Uboho Akpanitiat works across AI-native software engineering, cybersecurity and product management, and is based in Lagos, Nigeria. This entry is part of the project portfolio.'

@@ -23,6 +23,7 @@ import {
   FiClipboard,
   FiCode,
   FiCreditCard,
+  FiFileText,
   FiFlag,
   FiKey,
   FiLayers,
@@ -32,6 +33,7 @@ import {
   FiShield,
   FiTarget,
   FiTerminal,
+  FiTrendingUp,
   FiUsers,
 } from 'react-icons/fi'
 
@@ -62,12 +64,16 @@ const SKILL_ICONS: Record<string, IconType> = {
   Netlify: SiNetlify,
   Paystack: FiCreditCard,
   'Product thinking': FiTarget,
-  'Feature definition': FiLayers,
+  Requirements: FiClipboard,
+  'MVP scoping': FiLayers,
   Prioritisation: FiBarChart2,
+  'Success metrics': FiTrendingUp,
+  'Risk framing': FiShield,
   'Project planning': FiClipboard,
   'Task breakdown': FiCheckSquare,
   'Milestone tracking': FiFlag,
   'Stakeholder communication': FiUsers,
+  'Product documentation': FiFileText,
   Jira: SiJira,
 }
 
@@ -98,12 +104,16 @@ const BRAND_COLORS: Record<string, string> = {
   Netlify: '#00C7B7',
   Paystack: '#00C3F7',
   'Product thinking': '#DCCBFF',
-  'Feature definition': '#DCCBFF',
+  Requirements: '#DCCBFF',
+  'MVP scoping': '#DCCBFF',
   Prioritisation: '#DCCBFF',
+  'Success metrics': '#DCCBFF',
+  'Risk framing': '#DCCBFF',
   'Project planning': '#DCCBFF',
   'Task breakdown': '#DCCBFF',
   'Milestone tracking': '#DCCBFF',
   'Stakeholder communication': '#DCCBFF',
+  'Product documentation': '#DCCBFF',
   Jira: '#2684FF',
 }
 

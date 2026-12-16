@@ -25,6 +25,11 @@ const STATUS_STYLES: Record<
     wrapper: 'border-lavender/25 bg-lavender/5 text-lavender/75',
     dot: 'bg-lavender/70',
   },
+  proposed: {
+    label: 'Proposed',
+    wrapper: 'border-lavender/25 bg-lavender/5 text-lavender/75',
+    dot: 'bg-lavender/70',
+  },
 }
 
 function StatusBadge({ status }: StatusBadgeProps) {

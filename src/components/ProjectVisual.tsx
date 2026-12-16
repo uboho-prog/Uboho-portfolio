@@ -1,4 +1,5 @@
 import type { ProjectVisualType } from '../data/projects'
+import PaySplitPreview from './PaySplitPreview'
 
 interface ProjectVisualProps {
   type: ProjectVisualType
@@ -10,6 +11,7 @@ const CAPTIONS: Record<ProjectVisualType, string> = {
   branches: 'COMMERCE / 003',
   mail: 'LEARNING / 004',
   leaf: 'VISION / 005',
+  paysplit: 'ALLOCATION / 006',
 }
 
 function TerminalVisual() {
@@ -134,6 +136,10 @@ function MailVisual({ variant }: { variant: 'mail' | 'leaf' }) {
 }
 
 function ProjectVisual({ type }: ProjectVisualProps) {
+  if (type === 'paysplit') {
+    return <PaySplitPreview />
+  }
+
   return (
     <div className="relative flex h-full min-h-[240px] w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_62%_28%,rgba(181,106,245,0.13),transparent_62%)] px-6 py-10">
       <div className="dot-field absolute inset-0 opacity-[0.16]" aria-hidden="true" />

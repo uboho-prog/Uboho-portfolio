@@ -103,7 +103,14 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     index: 'H / 08',
     icon: '◌',
     title: 'Product Thinking',
-    items: ['Product thinking', 'Feature definition', 'Prioritisation'],
+    items: [
+      'Product thinking',
+      'Requirements',
+      'MVP scoping',
+      'Prioritisation',
+      'Success metrics',
+      'Risk framing',
+    ],
   },
   {
     id: 'planning-delivery',
@@ -115,6 +122,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       'Task breakdown',
       'Milestone tracking',
       'Stakeholder communication',
+      'Product documentation',
       'Jira',
     ],
   },

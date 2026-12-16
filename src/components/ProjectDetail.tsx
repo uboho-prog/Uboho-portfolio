@@ -4,6 +4,7 @@ import {
   FiExternalLink,
   FiGithub,
 } from 'react-icons/fi'
+import { PROJECT_PORTFOLIO_NOTE } from '../data/profile'
 import {
   deriveProjectStatus,
   type Project,
@@ -123,7 +124,7 @@ function ProjectDetail({
               <span className="size-2.5 rounded-full bg-[#C9A6D2]" />
             </span>
             <span className="min-w-0 truncate font-mono text-[10px] tracking-[0.06em] text-subtle">
-              {domain ?? 'local build, not deployed'}
+              {project.windowTitle ?? domain ?? 'local build, not deployed'}
             </span>
             <span
               aria-hidden="true"
@@ -224,8 +225,7 @@ function ProjectDetail({
         </div>
 
         <p className="mt-12 border-t border-line pt-8 text-sm leading-[1.8] text-ink-muted">
-          Uboho Akpanitiat is a software developer based in Lagos, Nigeria. This
-          entry is part of the project portfolio.
+          {PROJECT_PORTFOLIO_NOTE}
         </p>
 
         {previous || next ? (

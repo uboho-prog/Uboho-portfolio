@@ -45,7 +45,7 @@ function ProjectCard({ project, ordinal, onNavigate }: ProjectCardProps) {
           <span className="size-2.5 rounded-full bg-[#C9A6D2]" />
         </span>
         <span className="min-w-0 truncate font-mono text-[10px] tracking-[0.06em] text-subtle transition-colors duration-300 group-hover:text-ink-muted">
-          {domain ?? 'local build, not deployed'}
+          {project.windowTitle ?? domain ?? 'local build, not deployed'}
         </span>
         <span
           aria-hidden="true"
